@@ -76,13 +76,9 @@ helm install shopkart ./helm/shopkart
 helm install shopkart ./helm/shopkart -f ./helm/shopkart/values-dev.yaml
 ```
 
-### 4. Add hosts entry
 
-```bash
-echo "$(minikube ip) shopkart.local" | sudo tee -a /etc/hosts
-```
 
-### 5. Open the app
+### 4. Open the app
 
 Visit **http://shopkart.local** in your browser.
 

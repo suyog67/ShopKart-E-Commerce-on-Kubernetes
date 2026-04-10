@@ -1,0 +1,28 @@
+# ── Dev overrides — fewer resources, no HPA ───────────────────────────────────
+replicaCount:
+  backend: 1
+  frontend: 1
+
+hpa:
+  enabled: false
+
+mysql:
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "250m"
+      memory: "512Mi"
+
+backend:
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "250m"
+      memory: "256Mi"
+
+ingress:
+  host: shopkart-dev.local

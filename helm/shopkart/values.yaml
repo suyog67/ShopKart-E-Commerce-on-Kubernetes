@@ -1,0 +1,74 @@
+# ── Default values (production-like) ──────────────────────────────────────────
+
+replicaCount:
+  backend: 2
+  frontend: 2
+
+image:
+  backend:
+    repository: shopkart-backend
+    tag: latest
+    pullPolicy: Never       # change to Always when using a remote registry
+  frontend:
+    repository: shopkart-frontend
+    tag: latest
+    pullPolicy: Never
+
+mysql:
+  image: mysql:8.0
+  database: shopkart
+  user: shopkart
+  # password set in secret — do not hardcode here in real projects
+  password: shopkart123
+  rootPassword: rootpass
+  storage: 1Gi
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+
+redis:
+  image: redis:7-alpine
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "250m"
+      memory: "256Mi"
+
+backend:
+  port: 3000
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+frontend:
+  port: 80
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilization: 60
+
+ingress:
+  enabled: true
+  host: shopkart.local
+  className: nginx
+
+namespace: shopkart
